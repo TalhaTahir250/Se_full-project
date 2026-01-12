@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAT Ice Cream & Shakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --mint:#19c3a3;
+      --sky:#3da1e3;
+      --cream:#fff6ee;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --shadow:0 12px 30px rgba(0,0,0,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto;
+      color:var(--ink); background:linear-gradient(180deg,#f8fafc, #eef2f7);
+    }
+    /* NAV */
+    header{
+      position:sticky; top:0; z-index:10;
+      background:rgba(255,255,255,.85); backdrop-filter: blur(10px);
+      border-bottom:1px solid #e5e7eb;
+    }
+    .nav{
+      max-width:1100px; margin:auto; padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .brand{font-weight:700; letter-spacing:.2px}
+    .nav a{color:var(--ink); text-decoration:none; margin-left:14px; padding:8px 12px; border-radius:10px}
+    .nav a.active, .nav a:hover{background:#e5f7f2}
+
+    /* HERO */
+    .hero{
+      max-width:1100px; margin:40px auto; padding:28px;
+      display:grid; grid-template-columns:1.1fr .9fr; gap:28px;
+    }
+    .hero-card{
+      background:linear-gradient(135deg,var(--mint),#22d3b2);
+      color:#fff; border-radius:var(--radius); padding:36px; box-shadow:var(--shadow)
+    }
+    .hero h1{font-size:44px; margin:0 0 10px}
+    .hero p{opacity:.95}
+    .cta{margin-top:18px; display:flex; gap:12px}
+    .btn{
+      border:0; border-radius:14px; padding:12px 18px; font-weight:600; cursor:pointer
+    }
+    .btn.primary{background:#fff; color:#0f766e}
+    .btn.ghost{background:rgba(255,255,255,.2); color:#fff}
+
+    .hero-side{
+      background:var(--card); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow)
+    }
+    .badge{display:inline-block; background:#ecfeff; color:#0369a1; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:600}
+
+    /* SECTIONS */
+    section{max-width:1100px; margin:40px auto; padding:0 18px}
+    .section-title{font-size:28px; margin-bottom:16px}
+    .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+    .card{background:var(--card); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+    .card h3{margin:0 0 10px}
+    .item{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed #e5e7eb}
+    .item:last-child{border-bottom:0}
+    .price{color:var(--muted)}
+
+    /* ORDER */
+    .order{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    label{font-size:13px; color:var(--muted)}
+    select,input{width:100%; padding:12px 14px; border-radius:12px; border:1px solid #e5e7eb; margin-top:6px}
+    .total{font-size:36px; font-weight:700}
+
+    footer{padding:30px 18px; text-align:center; color:var(--muted)}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid,.order{grid-template-columns:1fr}
+      .hero h1{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">TAT Ice Cream & Shakes</div>
+      <nav>
+        <a href="#home" class="active">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#order">Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="hero-card">
+      <span class="badge">Premium • Handcrafted</span>
+      <h1>Cool Treats,<br/>Big Smiles 🍦</h1>
+      <p>Rich ingredients. Unforgettable flavors. Happiness in every scoop.</p>
+      <div class="cta">
+        <button class="btn primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+        <button class="btn ghost" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Now</button>
+      </div>
+    </div>
+    <div class="hero-side">
+      <h3>Why people love TAT</h3>
+      <ul>
+        <li>✨ Premium quality ingredients</li>
+        <li>🥤 Freshly blended shakes</li>
+        <li>⚡ Fast & simple ordering</li>
+      </ul>
+    </div>
+  </main>
+
+  <section id="menu">
+    <h2 class="section-title">Our Menu</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🥤 Shakes & Coolers</h3>
+        <div class="item"><span>Belgian Chocolate Shake</span><span class="price">$5.00</span></div>
+        <div class="item"><span>Strawberry Pink Shake</span><span class="price">$4.50</span></div>
+        <div class="item"><span>Lotus Cheesecake Shake</span><span class="price">$6.00</span></div>
+        <div class="item"><span>Vanilla Fudge Shake</span><span class="price">$4.00</span></div>
+        <div class="item"><span>Hazelnut Burst Shake</span><span class="price">$5.50</span></div>
+      </div>
+      <div class="card">
+        <h3>🍨 Ice Creams</h3>
+        <div class="item"><span>Cookies N Cream</span><span class="price">$3.50</span></div>
+        <div class="item"><span>Pista x Kunafa</span><span class="price">$4.50</span></div>
+        <div class="item"><span>Classic Vanilla</span><span class="price">$3.00</span></div>
+        <div class="item"><span>Chocolate Fudge</span><span class="price">$4.00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <h2 class="section-title">Place Your Order</h2>
+    <div class="order">
+      <div class="card">
+        <label>Select Item</label>
+        <select id="item">
+          <option value="5">Belgian Chocolate Shake – $5.00</option>
+          <option value="4.5">Strawberry Pink Shake – $4.50</option>
+          <option value="6">Lotus Cheesecake Shake – $6.00</option>
+          <option value="4">Vanilla Fudge Shake – $4.00</option>
+          <option value="5.5">Hazelnut Burst Shake – $5.50</option>
+          <option value="3.5">Cookies N Cream – $3.50</option>
+          <option value="4.5">Pista x Kunafa – $4.50</option>
+          <option value="3">Classic Vanilla – $3.00</option>
+          <option value="4">Chocolate Fudge – $4.00</option>
+        </select>
+        <label style="margin-top:12px">Quantity</label>
+        <input id="qty" type="number" value="1" min="1" />
+        <button class="btn primary" style="margin-top:14px" onclick="calc()">Add to Cart</button>
+      </div>
+      <div class="card">
+        <h3>Cart</h3>
+        <p>Total</p>
+        <div class="total">$<span id="total">0.00</span></div>
+        <p class="price">Taxes calculated at checkout</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 TAT Ice Cream & Shakes</footer>
+
+  <script>
+    let sum = 0;
+    function calc(){
+      const price = Number(document.getElementById('item').value);
+      const qty = Number(document.getElementById('qty').value);
+      sum += price * qty;
+      document.getElementById('total').textContent = sum.toFixed(2);
+    }
+  </script>
+</body>
+</html>
